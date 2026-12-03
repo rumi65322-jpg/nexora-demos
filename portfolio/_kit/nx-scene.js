@@ -217,10 +217,10 @@ void main(){
       for (const el of document.querySelectorAll('[data-scrub]')) {
         const r = el.getBoundingClientRect();
         if (r.bottom < -50 || r.top > innerHeight + 50) continue;
-        const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.9)));
-        el.style.setProperty('--p', p.toFixed(3));
+        // Emil Kowalski: no mover hijos con una variable CSS del padre (recalcula estilos de todos); se escribe el transform directo.
         const q = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
-        el.style.setProperty('--q', q.toFixed(3));
+        const g = el.querySelector(':scope > .giant');
+        if (g) g.style.transform = `translate3d(${(-q * 28).toFixed(2)}%,0,0)`;
       }
     }
     function frame(now) {
