@@ -232,6 +232,7 @@ void main(){
         if (css !== lastCss) { root.style.cssText = css; lastCss = css; }
       }
       scrubScenes();
+      if (NX.sweep && NX.frames % 8 === 0) NX.sweep();
       if (NX.ok && st) {
         const [tx, ty, ts, trx, try_, to] = st.pose;
         const k = RM || first ? 1 : 1 - Math.pow(1 - mo.lerp, dt * 60);
@@ -288,6 +289,11 @@ void main(){
     // se revela al asomar en pantalla, o si el usuario ya pasó de largo (saltos con anclas o scroll rápido)
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.rv,.kin').forEach((x) => io.observe(x));
+    // Respaldo: algunos navegadores (vistas emuladas, pestañas en segundo plano) no avisan al observador.
+    // Cada pocos fotogramas se revela todo lo que ya está en pantalla o quedó atrás.
+    const pending = () => document.querySelectorAll('.rv:not(.in),.kin:not(.in)');
+    NX.sweep = () => { for (const e of pending()) { const r = e.getBoundingClientRect(); if (r.top < innerHeight * 0.96 && (r.bottom > 0 || r.top < 0)) { e.classList.add('in'); io.unobserve(e); } } };
+    NX.sweep(); setTimeout(NX.sweep, 400);
     return { canvas };
   };
 
