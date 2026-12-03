@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://REEMPLAZAR-DOMINIO/sitemap.xml
+Sitemap: https://rumi65322-jpg.github.io/nexora-demos/sitemap.xml
