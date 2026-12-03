@@ -1,0 +1,120 @@
+/* NEXORA Scene Kit v1 — estilos compartidos.
+ * Las variables --bg/--fg/--ac las mezcla nx-scene.js según la escena visible.
+ * Movimiento: UI 160–240 ms con ease-out fuerte; escenas de scroll más largas.
+ * Solo se animan transform, opacity, clip-path y filter. Sin "transition: all". */
+:root{--ui:cubic-bezier(.23,1,.32,1);--mu:color-mix(in oklab,var(--fg) 66%,var(--bg));--line:color-mix(in oklab,var(--fg) 16%,transparent);
+  --sf:color-mix(in oklab,var(--fg) 6%,var(--bg));--sf2:color-mix(in oklab,var(--fg) 11%,var(--bg))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 var(--fb),system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--ac);color:var(--bg)}
+a{color:inherit}img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+html{scrollbar-color:color-mix(in oklab,var(--fg) 35%,transparent) transparent;accent-color:var(--fg);caret-color:var(--ac)}
+a{text-underline-offset:.2em}
+.nx-stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0}
+.demo,header.nav,main,footer{position:relative;z-index:2}
+.w{width:min(1180px,90vw);margin-inline:auto}
+h1,h2,h3,h4{font-family:var(--fh),serif;font-weight:var(--fw,700);letter-spacing:var(--tr,-.02em);text-transform:var(--tt,none);line-height:.95;text-wrap:balance}
+p{text-wrap:pretty}
+
+/* barra de demostración y navegación */
+.demo{background:#05060A;color:#F5F7FA;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem;letter-spacing:.01em}.demo a{color:#7fdcff}
+header.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);background:color-mix(in oklab,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+header.nav .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font:var(--fw,700) 1.25rem/1 var(--fh),serif;letter-spacing:var(--tr,-.01em);text-transform:var(--tt,none);text-decoration:none}
+header nav{display:flex;gap:1.8rem}header nav a{text-decoration:none;font-size:.92rem;color:var(--mu);transition:color .2s var(--ui)}
+@media (hover:hover) and (pointer:fine){header nav a:hover{color:var(--fg)}}
+
+/* botones: respuesta inmediata al presionar */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.4rem;border-radius:var(--brad,var(--rad));border:1.5px solid var(--fg);background:transparent;color:var(--fg);
+  font:600 .95rem/1 var(--fb),system-ui;cursor:pointer;text-decoration:none;transition:transform .16s var(--ui),background-color .2s var(--ui),color .2s var(--ui)}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--fg);color:var(--bg)}.btn.solid:hover{background:var(--ac);border-color:var(--ac);color:var(--bg)}}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.mu{color:var(--mu)}.small{font-size:.85rem;margin-top:1.2rem}
+
+/* escenas */
+.scene{position:relative;overflow:clip}
+.hero{min-height:calc(100svh - 64px);display:grid;align-items:center;padding:6rem 0 5rem}
+.hero .copy{max-width:min(560px,46%)}
+.hero h1{font-size:clamp(3.1rem,8.2vw,8rem);margin-bottom:1.6rem}
+.hero p{font-size:1.15rem;color:var(--mu);max-width:440px;margin-bottom:2.2rem}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.giant{position:absolute;left:0;bottom:-.18em;white-space:nowrap;font:var(--fw,800) 24vw/1 var(--fh),serif;letter-spacing:-.04em;text-transform:var(--tt,none);
+  color:transparent;-webkit-text-stroke:1.5px color-mix(in oklab,var(--fg) 14%,transparent);transform:translateX(calc(var(--q,0)*-28%));pointer-events:none;z-index:-1;user-select:none}
+.scroll-cue{position:absolute;left:50%;bottom:1.6rem;translate:-50% 0;font:600 .72rem/1 var(--fb),system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.story{min-height:112svh;display:grid;align-items:center;padding:7rem 0}
+.story .copy{max-width:500px}.story.r .copy{margin-left:auto}
+.story h2{font-size:clamp(2.6rem,6vw,5.6rem);margin-bottom:1.4rem}
+.story p{font-size:1.1rem;color:var(--mu)}
+.detail{margin-top:1.6rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--fg)}
+
+/* secciones funcionales */
+.sec{padding:clamp(5rem,12vh,9rem) 0}
+.sec h2{font-size:clamp(2.4rem,5vw,4.4rem);margin-bottom:2.4rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.tab{border:1px solid var(--line);background:none;color:var(--fg);padding:.6rem 1.15rem;border-radius:999px;cursor:pointer;font:500 .92rem/1 var(--fb),system-ui;
+  transition:transform .16s var(--ui),background-color .2s var(--ui),color .2s var(--ui),border-color .2s var(--ui)}
+.tab:active{transform:scale(.96)}.tab.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pane{display:none}.pane.on{display:block;animation:pin .24s var(--ui)}@keyframes pin{from{opacity:0;transform:translateY(6px)}}
+.dish{display:flex;justify-content:space-between;align-items:baseline;gap:1.2rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.dish h4{font-size:1.35rem;margin-bottom:.25rem}.dish p{color:var(--mu);font-size:.95rem}.dish b{font:600 1.05rem var(--fb);color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cards{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:var(--rad);padding:1.5rem;transition:transform .24s var(--ui),background-color .3s var(--ui)}
+@media (hover:hover) and (pointer:fine){.card:hover{background:var(--sf2)}.card:hover .thumb{transform:scale(1.02)}}
+.thumb{transition:transform .5s var(--ui)}
+.card h3{font-size:1.45rem;margin:.8rem 0 .45rem}.card p{color:var(--mu);font-size:.95rem}.card .btn{margin-top:1.1rem}
+.thumb{height:160px;border-radius:calc(var(--rad)*.7);position:relative;overflow:hidden;
+  background:radial-gradient(110% 80% at 18% 12%,color-mix(in oklab,var(--ac) 70%,transparent),transparent 62%),linear-gradient(160deg,var(--sf2),color-mix(in oklab,var(--ac) 22%,var(--bg)))}
+.thumb::after{content:attr(data-n);position:absolute;right:.8rem;bottom:.5rem;font:var(--fw,700) 2.6rem/1 var(--fh),serif;color:color-mix(in oklab,var(--fg) 30%,transparent)}
+.thumb.tall{height:240px}
+.amt{font:var(--fw,700) 2.1rem/1.1 var(--fh),serif;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.plan ul{list-style:none;margin:1rem 0}.plan li{padding:.4rem 0;color:var(--mu);border-bottom:1px dashed var(--line)}
+.plan.hot{background:var(--fg);color:var(--bg);border-color:var(--fg)}.plan.hot li,.plan.hot p{color:color-mix(in oklab,var(--bg) 75%,var(--fg))}.plan.hot .btn{border-color:var(--bg);color:var(--bg)}
+@media (hover:hover) and (pointer:fine){.plan.hot:hover{background:var(--fg)}.plan.hot .btn:hover{background:var(--bg);color:var(--fg)}}
+.pill{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:.2rem .65rem;display:inline-block;margin-top:.9rem}
+.item.hide{display:none}
+.book-wrap{display:grid;grid-template-columns:1fr minmax(0,600px);gap:3rem}
+form{display:grid;gap:1rem}form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.4rem;font-size:.85rem;color:var(--mu)}
+input,select{padding:.85rem .9rem;border-radius:calc(var(--rad)*.6);border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:1rem;min-height:48px}
+.ok{color:var(--fg);font-size:.9rem;min-height:1.2em}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.info table{margin:1.3rem 0 1.8rem;border-collapse:collapse;width:100%}.info td{padding:.7rem 0;border-bottom:1px solid var(--line)}.info td+td{text-align:right;font-variant-numeric:tabular-nums}
+.map{aspect-ratio:4/3;border-radius:var(--rad);position:relative;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(var(--line) 1px,transparent 1px) 0 0/44px 44px,var(--sf)}
+.map::before{content:"";position:absolute;left:-10%;top:58%;width:120%;height:14px;background:color-mix(in oklab,var(--fg) 14%,transparent);transform:rotate(-12deg)}
+.map span{position:absolute;left:50%;top:44%;width:24px;height:24px;border-radius:50% 50% 50% 0;background:var(--ac);transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 8px color-mix(in oklab,var(--ac) 22%,transparent)}
+.cart:not(.has){display:none}.cart{position:fixed;right:18px;bottom:18px;width:300px;background:var(--bg);color:var(--fg);border:1px solid var(--fg);border-radius:var(--rad);padding:1.1rem;z-index:25;box-shadow:0 24px 60px -24px #0009;font-size:.9rem}
+.cart ul{list-style:none;margin:.6rem 0;max-height:140px;overflow:auto}.cart li{display:flex;justify-content:space-between;padding:.25rem 0}.cart .btn{width:100%;justify-content:center;margin-top:.7rem}
+footer{padding:2.6rem 0;font-size:.88rem;color:var(--mu);border-top:1px solid var(--line)}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+/* revelados (solo con JS) — cada demo elige su estilo con data-reveal en <html> */
+html.js .rv{opacity:0;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),filter var(--dur) var(--ease),clip-path var(--dur) var(--ease)}
+html.js[data-reveal=up] .rv{transform:translateY(28px)}
+html.js[data-reveal=slide] .rv{transform:translateX(-36px)}
+html.js[data-reveal=scale] .rv{transform:scale(.95)}
+html.js[data-reveal=blur] .rv{filter:blur(10px);transform:translateY(12px)}
+html.js[data-reveal=mask] .rv{transform:translateY(36px) skewY(1.5deg);transform-origin:0 100%}
+html.js .rv.in{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}
+.cards .rv:nth-child(2){transition-delay:60ms}.cards .rv:nth-child(3){transition-delay:120ms}.cards .rv:nth-child(n+4){transition-delay:160ms}
+.kin .kw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+html.js .kin .kw>span{display:inline-block;transform:translateY(108%);transition:transform var(--dur) var(--ease);transition-delay:calc(var(--i)*55ms)}
+html.js .kin.in .kw>span{transform:none}
+
+@media (max-width:959px){
+  header nav{display:none}
+  .hero{align-items:start;padding:2.6rem 0 44svh}.hero h1{font-size:clamp(2.6rem,11vw,3.6rem);margin-bottom:1rem}.hero p{margin-bottom:1.4rem;font-size:1.02rem}.hero .copy{max-width:none}
+  .story{min-height:100svh;align-items:end;padding:50svh 0 3.5rem}.story h2{font-size:clamp(2.1rem,9vw,3rem)}.story .copy,.story.r .copy{max-width:none;margin:0}
+  .story .copy{background:color-mix(in oklab,var(--bg) 78%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:1.2rem;border-radius:var(--rad);margin-inline:-1.2rem}
+  .book-wrap,.info,form .row{grid-template-columns:1fr}.book-wrap>.spacer{display:none}
+  .cart{left:12px;right:12px;width:auto}
+  .giant{font-size:34vw}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.js .rv,html.js .kin .kw>span{opacity:1;transform:none;filter:none;clip-path:none}
+  .giant{transform:none}
+}
